@@ -1,0 +1,235 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 alfinium -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sync443 – Exchange ActiveSync (EAS) for Thunderbird</title>
+<meta name="description" content="Sync443 is a free, open-source Thunderbird extension that adds native Exchange ActiveSync (EAS) support: mail, calendar, contacts, tasks and meeting invitations over a single HTTPS connection.">
+<link rel="canonical" href="https://alfinium.github.io/sync443/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sync443 – Exchange ActiveSync (EAS) for Thunderbird">
+<meta property="og:description" content="Mail, calendar, contacts and tasks of an ActiveSync mailbox in Thunderbird, over HTTPS. Free and open source.">
+<meta property="og:url" content="https://alfinium.github.io/sync443/">
+<meta property="og:image" content="https://alfinium.github.io/sync443/screenshots/mail.png">
+<meta property="og:image:width" content="1272">
+<meta property="og:image:height" content="654">
+<meta property="og:image:alt" content="Two ActiveSync mailboxes in Thunderbird's folder pane, with a message open.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Sync443",
+  "alternateName": "EAS Client for Thunderbird",
+  "description": "Thunderbird extension that adds native Exchange ActiveSync (EAS) support: mail, calendar, contacts, tasks and meeting invitations over HTTPS.",
+  "applicationCategory": "CommunicationApplication",
+  "applicationSubCategory": "Thunderbird extension",
+  "operatingSystem": "Windows, macOS, Linux",
+  "softwareRequirements": "Thunderbird 140 ESR or later",
+  "license": "https://opensource.org/license/mit",
+  "isAccessibleForFree": true,
+  "url": "https://alfinium.github.io/sync443/",
+  "screenshot": [
+    "https://alfinium.github.io/sync443/screenshots/mail.png",
+    "https://alfinium.github.io/sync443/screenshots/settings.png"
+  ],
+  "downloadUrl": "https://github.com/alfinium/sync443/releases/latest",
+  "codeRepository": "https://github.com/alfinium/sync443",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+:root {
+  --bg: #ffffff; --fg: #1b1f24; --muted: #57606a; --line: #d8dee4; --soft: #f6f8fa;
+  --accent: #1565c0; --accent-fg: #ffffff; --mark: #ffb300;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1419; --fg: #e6edf3; --muted: #9aa5b1; --line: #2b333d; --soft: #171d24;
+    --accent: #5aa2f0; --accent-fg: #0f1419; --mark: #ffb300;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+a { color: var(--accent); }
+a:focus-visible, .button:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+header.top { border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 650; color: var(--fg); text-decoration: none; }
+.brand img { width: 30px; height: 30px; }
+nav a { margin-left: 18px; text-decoration: none; font-size: 15px; }
+nav a:hover { text-decoration: underline; }
+.hero { padding: 56px 0 40px; }
+.hero h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.15; margin: 0 0 16px; letter-spacing: -0.01em; text-wrap: balance; }
+.hero p.lead { font-size: 20px; color: var(--muted); margin: 0 0 28px; max-width: 46em; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.button {
+  display: inline-block; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: 600;
+  background: var(--accent); color: var(--accent-fg); border: 1px solid var(--accent);
+}
+.button.ghost { background: transparent; color: var(--accent); }
+.note { font-size: 15px; color: var(--muted); margin: 14px 0 0; }
+section { padding: 34px 0; border-top: 1px solid var(--line); }
+h2 { font-size: 26px; line-height: 1.25; margin: 0 0 14px; }
+h3 { font-size: 18px; margin: 0 0 6px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 18px; }
+.card { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+.card p { margin: 0; color: var(--muted); font-size: 16px; }
+table { border-collapse: collapse; width: 100%; font-size: 16px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { width: 30%; font-weight: 600; }
+.scroll { overflow-x: auto; }
+ol, ul { padding-left: 22px; }
+li { margin: 6px 0; }
+code { font: 0.92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--soft); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+figure { margin: 22px 0 0; }
+figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.10); }
+figure.narrow img { max-width: min(100%, 560px); }
+figcaption { margin-top: 10px; color: var(--muted); font-size: 15px; }
+details { border-bottom: 1px solid var(--line); padding: 12px 0; }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin: 10px 0 2px; color: var(--muted); }
+footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 15px; }
+footer a { margin-right: 16px; }
+@media (max-width: 560px) {
+  nav a.optional { display: none; }
+  th { width: 38%; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="icon.svg" alt="" width="30" height="30">Sync443</a>
+    <nav aria-label="Sections">
+      <a class="optional" href="#screenshots">Screenshots</a>
+      <a class="optional" href="#features">Features</a>
+      <a class="optional" href="#compatibility">Compatibility</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/alfinium/sync443">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <h1>Exchange ActiveSync for Thunderbird</h1>
+    <p class="lead">Sync443 is a Thunderbird extension that adds native support for the Exchange ActiveSync (EAS) protocol. Each mailbox becomes a regular Thunderbird account, with its mail, calendars, contacts and tasks, over a single HTTPS connection: no gateway, no IMAP or SMTP to configure.</p>
+    <div class="actions">
+      <a class="button" href="https://github.com/alfinium/sync443/releases/latest">Download the latest version</a>
+      <a class="button ghost" href="https://github.com/alfinium/sync443#readme">Read the documentation</a>
+    </div>
+    <p class="note">Free and open source, under the MIT licence. For Thunderbird 140 ESR and later, on Windows, macOS and Linux.</p>
+  </div>
+
+  <section id="screenshots">
+    <h2>In Thunderbird</h2>
+    <figure>
+      <img src="screenshots/mail.png" width="1272" height="654" alt="Thunderbird's main window with two ActiveSync mailboxes in the folder pane, each with its Inbox, Trash, Outbox, Archives, Drafts, Junk, Sent and Templates folders, and a message open in the reading pane.">
+      <figcaption>Two ActiveSync mailboxes side by side: each one is a regular Thunderbird account, with its own folders.</figcaption>
+    </figure>
+    <figure class="narrow">
+      <img src="screenshots/settings.png" width="806" height="867" loading="lazy" alt="The Sync443 settings page with the form of a new mailbox: email address, password, server, the items to synchronize (mail, calendar, contacts, tasks) and the period to synchronize.">
+      <figcaption>Adding a mailbox: an address, a password, a server, and what to synchronize.</figcaption>
+    </figure>
+  </section>
+
+  <section id="features">
+    <h2>What it synchronizes</h2>
+    <p>Everything is synchronized in both directions, and appears where Thunderbird users expect it: in the folder pane, the Calendar and Tasks tabs, and the address book.</p>
+    <div class="grid">
+      <div class="card"><h3>Mail</h3><p>Folders, messages, read and flag status, moves and deletions. New mail arrives at once (push) or at the interval you choose. Messages are sent through ActiveSync, with a copy in the server's Sent Items.</p></div>
+      <div class="card"><h3>Calendar and tasks</h3><p>Events and tasks with recurring series and their exceptions, time zones, reminders, categories, free/busy status and privacy, in Thunderbird's own calendar.</p></div>
+      <div class="card"><h3>Meeting invitations</h3><p>Accept, decline or answer tentatively the invitations you receive; send the invitations, updates and cancellations of the meetings you organize, and see the availability of attendees.</p></div>
+      <div class="card"><h3>Contacts</h3><p>Each contacts folder becomes a Thunderbird address book: names, addresses, telephone numbers, company, birthday, notes, categories and picture.</p></div>
+      <div class="card"><h3>Several mailboxes</h3><p>Add as many mailboxes as you need, and choose for each one what to synchronize and over which period.</p></div>
+      <div class="card"><h3>Ten languages</h3><p>Czech, English, French, German, Italian, Japanese, Polish, Portuguese (Brazil), Russian and Spanish. Other languages fall back to English.</p></div>
+    </div>
+  </section>
+
+  <section id="compatibility">
+    <h2>Compatibility</h2>
+    <div class="scroll">
+    <table>
+      <tr><th scope="row">Thunderbird</th><td>140 ESR and later (verified on 140 ESR, 160 and 161)</td></tr>
+      <tr><th scope="row">Operating systems</th><td>Windows, macOS, Linux</td></tr>
+      <tr><th scope="row">Servers</th><td>Exchange Server (on-premises), and any server that speaks Exchange ActiveSync 12.1 to 14.1 and accepts user name and password authentication</td></tr>
+      <tr><th scope="row">Network</th><td>Direct connection, HTTP proxy or SOCKS proxy, as set in Thunderbird or in the system. Only port 443 is needed.</td></tr>
+      <tr><th scope="row">Not supported</th><td>Microsoft 365 and Exchange Online (they require OAuth2); proxies that ask for their own authentication; certificates accepted only through a security exception</td></tr>
+    </table>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>Installation</h2>
+    <ol>
+      <li>Download the file <code>sync443-&lt;version&gt;.xpi</code> from the <a href="https://github.com/alfinium/sync443/releases/latest">latest release</a>.</li>
+      <li>In Thunderbird, open <strong>Tools → Add-ons and Themes</strong>, click the gear icon, then <strong>Install Add-on From File…</strong></li>
+      <li>Open <strong>Tools → Sync443 settings… → Add a mailbox</strong>, and enter your email address, your password and the name of the server, such as <code>mail.example.com</code>.</li>
+    </ol>
+    <p>The connection is verified before anything is saved. Network access is requested only when a mailbox is added, and only for that mailbox's server. The extension is not yet distributed on addons.thunderbird.net.</p>
+  </section>
+
+  <section id="security">
+    <h2>Security and privacy</h2>
+    <ul>
+      <li>The server's certificate is verified before any data is sent, on the very connection that carries your credentials. A proxy that decrypts HTTPS is detected and refused.</li>
+      <li>Your password is sent only to the server it was entered for, and is kept in Thunderbird's password manager. Redirects are never followed.</li>
+      <li>Remote wipe requests from a server are always refused.</li>
+      <li>No meeting message is sent without your own action, and a large number of deletions asked by the server is applied only after your confirmation.</li>
+      <li>No telemetry: only the server you configured is contacted. The diagnostic log holds no message content, subject, address or contact detail.</li>
+      <li>Every published file is built reproducibly by GitHub Actions, with a checksum and a signed provenance attestation.</li>
+    </ul>
+    <p>The <a href="https://github.com/alfinium/sync443/blob/main/docs/SECURITY-MODEL.md">security model</a> and the <a href="https://github.com/alfinium/sync443/tree/main/docs/audits">audit reports</a> are published with the source code.</p>
+  </section>
+
+  <section id="faq">
+    <h2>Questions</h2>
+    <details>
+      <summary>Does Thunderbird support Exchange ActiveSync?</summary>
+      <p>Not by itself. Thunderbird speaks IMAP, POP, SMTP, CalDAV and CardDAV, and in recent versions Exchange Web Services for mail. Sync443 adds the ActiveSync protocol, the one mobile phones use, for mail, calendars, contacts and tasks.</p>
+    </details>
+    <details>
+      <summary>When is ActiveSync useful in Thunderbird?</summary>
+      <p>When the server offers ActiveSync but not IMAP, or not CalDAV and CardDAV; when only HTTPS on port 443 is reachable from your network; or when you want mail, calendar, contacts and tasks from one account with a single configuration.</p>
+    </details>
+    <details>
+      <summary>Does it work with Microsoft 365 or Outlook.com?</summary>
+      <p>No. These services require OAuth2 sign-in, which Sync443 does not implement. It works with servers that accept a user name and a password, an application password where the server offers one.</p>
+    </details>
+    <details>
+      <summary>Is anything deleted on the server when I remove a mailbox?</summary>
+      <p>No. Removing a mailbox, or unchecking one of its items, only removes what Thunderbird held for it, after a confirmation.</p>
+    </details>
+    <details>
+      <summary>How do I report a problem?</summary>
+      <p>Open an <a href="https://github.com/alfinium/sync443/issues">issue on GitHub</a>, with the lines of the diagnostic log around the problem. For a security vulnerability, follow the <a href="https://github.com/alfinium/sync443/blob/main/SECURITY.md">security policy</a> instead.</p>
+    </details>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>
+      <a href="https://github.com/alfinium/sync443">Source code</a>
+      <a href="https://github.com/alfinium/sync443/releases">Releases</a>
+      <a href="https://github.com/alfinium/sync443/blob/main/CHANGELOG.md">Changelog</a>
+      <a href="https://github.com/alfinium/sync443/blob/main/LICENSE">MIT licence</a>
+    </p>
+    <p>Sync443 is an independent project. Thunderbird is a trademark of the Mozilla Foundation; Exchange and ActiveSync are trademarks of Microsoft Corporation. This project is not affiliated with either of them.</p>
+  </div>
+</footer>
+
+</body>
+</html>
