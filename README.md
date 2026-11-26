@@ -29,7 +29,7 @@ meeting invitations and contacts, with an interface in ten languages
 
 | | |
 |---|---|
-| Thunderbird | 140 ESR and later (verified on 140.17 ESR and 160) |
+| Thunderbird | 140 ESR and later (verified on 140.17 ESR, 160 and 161) |
 | Operating systems | Windows, macOS, Linux |
 | Servers | Exchange Server (on-premises), and any Exchange ActiveSync 12.1 to 14.1 server that accepts user name and password authentication |
 | Private certificate authority | Supported when the authority is installed in Thunderbird or in the system and its SHA-256 fingerprint is entered for the mailbox ([details](#configuration)) |
