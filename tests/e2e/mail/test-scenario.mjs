@@ -706,6 +706,28 @@ async function phase1() {
     const seqSend = await mock("last_seq");
     const owner = await browser.sync443Account.accountOfIdentity(identity.id);
     await check("l'identité de A est reconnue comme celle d'une boîte de l'extension", owner?.mailboxId === A.id, { identity: identity.id, owner });
+    // The signature set in the settings reaches the identity (Thunderbird's account settings have no field for it
+    // on a local account), and a new compose window carries it; emptied, it is gone.
+    const viewSig = { ...A, server: `127.0.0.1:${E.port}` };
+    const bodyOfNew = async (wanted) => {
+      const tab = await browser.compose.beginNew({ identityId: identity.id, isPlainText: true });
+      const read = async () => (await browser.compose.getComposeDetails(tab.id))?.plainTextBody;
+      await waitFor(async () => { const b = await read(); return typeof b === "string" && (!wanted || b.includes(wanted)); }, { timeout: 15_000 });
+      const body = await read();
+      await browser.tabs.remove(tab.id).catch(() => {});
+      return typeof body === "string" ? body : null;
+    };
+    // (Each save starts a pass: it is left to end, so that the next save cuts no request short.)
+    let savedSig = Date.now();
+    await ctx.saveMailbox(input(viewSig, { signature: "Alice Test\r\nE2E signature\n" }), null);
+    await idle(A.id, savedSig);
+    const signed = await bodyOfNew("E2E signature");
+    await check("signature saisie dans les réglages : sur deux lignes dans une nouvelle fenêtre de rédaction", typeof signed === "string" && /Alice Test\r?\nE2E signature/.test(signed), signed);
+    savedSig = Date.now();
+    await ctx.saveMailbox(input(viewSig, { signature: "" }), null);
+    await idle(A.id, savedSig);
+    const unsigned = await bodyOfNew(null);
+    await check("signature vidée dans les réglages : absente d'une nouvelle fenêtre de rédaction", typeof unsigned === "string" && !unsigned.includes("E2E signature"), unsigned);
     // Observes what onBeforeSend carries (returns nothing: changes nothing).
     const seen = [];
     const probe = (t, details) => {

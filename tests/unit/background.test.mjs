@@ -284,6 +284,44 @@ test("arrière-plan : mot de passe non enregistré, le compte créé est retiré
   eq([w.accounts.size, (await x.store.listMailboxes()).length, w.granted.has(perm(OTHER))], [1, 1, false]);
 });
 
+test("arrière-plan : signature saisie dans les réglages, donnée au compte ; jamais touchée tant qu'aucune n'y a été saisie", async () => {
+  const { w, x } = await load();
+  const [mb] = await x.store.listMailboxes();
+  const asked = (from) => w.calls.slice(from).find((c) => c[0] === "ensureAccount")[1];
+  // Never set here, and left empty: the record says nothing, and the identity is not asked to change.
+  let from = w.calls.length;
+  await x.saveMailbox(input({ id: mb.id, signature: "" }), null);
+  await settle(x);
+  eq("signature" in (await x.store.getMailbox(mb.id)), false);
+  eq("signature" in asked(from), false, "l'identité garde la sienne");
+  // Typed: stored with its line ends unified, and handed to the account.
+  from = w.calls.length;
+  await x.saveMailbox(input({ id: mb.id, signature: "Alice Martin\r\nService courrier\n\n" }), null);
+  await settle(x);
+  eq((await x.store.getMailbox(mb.id)).signature, "Alice Martin\nService courrier");
+  eq(asked(from).signature, "Alice Martin\nService courrier");
+  // A save that says nothing of it keeps it.
+  from = w.calls.length;
+  await x.saveMailbox(input({ id: mb.id }), null);
+  await settle(x);
+  eq(asked(from).signature, "Alice Martin\nService courrier");
+  // What is no signature is refused, on its field, and nothing changes.
+  for (const bad of ["x".repeat(2001), 12, ["a"], "a" + String.fromCharCode(7) + "b"]) {
+    await rejects(x.saveMailbox(input({ id: mb.id, signature: bad }), null), (e) => e.field === "signature", JSON.stringify(bad).slice(0, 30));
+  }
+  eq((await x.store.getMailbox(mb.id)).signature, "Alice Martin\nService courrier");
+  // Emptied once it was set: the identity is asked to sign with nothing.
+  from = w.calls.length;
+  await x.saveMailbox(input({ id: mb.id, signature: "" }), null);
+  await settle(x);
+  eq((await x.store.getMailbox(mb.id)).signature, "");
+  eq(asked(from).signature, "");
+  // (The shared world goes on without the field.)
+  const back = await x.store.getMailbox(mb.id);
+  delete back.signature;
+  await x.store.putMailbox(back);
+});
+
 test("arrière-plan : empreinte d'une autorité privée saisie par l'utilisateur, gardée pour ce serveur seulement", async () => {
   const { w, x } = await load();
   const [mb] = await x.store.listMailboxes();

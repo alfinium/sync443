@@ -584,6 +584,21 @@ async function phase1() {
   await api.ensureAccount({ mailboxId: M1, email: "alice.martin@example.com", name: "Alice" });
   let [settled, settings] = await mailSettings(r1.accountKey, archivesUri);
   await check("ensureAccount d'un compte existant rétablit l'archivage dans /Archives, moveOnSpam et purgeSpam false", settled, settings);
+  // The signature of the identity: plain text, set only when it is given.
+  const sigOf = async () => {
+    const p = await helper.prefsOf(`mail.identity.${r1.identityId}.`);
+    return [p.htmlSigText ?? null, p.htmlSigFormat ?? false, p.attach_signature ?? false];
+  };
+  await check("ensureAccount sans signature : l'identité n'en reçoit aucune", (await sigOf())[0] === null, await sigOf());
+  await api.ensureAccount({ mailboxId: M1, email: "alice.martin@example.com", name: "Alice", signature: "Alice Martin\nService courrier" });
+  await check("ensureAccount avec signature : texte brut dans l'identité, sans fichier", JSON.stringify(await sigOf()) === JSON.stringify(["Alice Martin\nService courrier", false, false]), await sigOf());
+  await api.ensureAccount({ mailboxId: M1, email: "alice.martin@example.com", name: "Alice" });
+  await check("ensureAccount sans signature : celle de l'identité reste", (await sigOf())[0] === "Alice Martin\nService courrier", await sigOf());
+  for (const [what, bad] of [["trop longue", "x".repeat(2001)], ["caractère de contrôle", "a" + String.fromCharCode(7)], ["retour chariot", "a\rb"]]) {
+    await expectCode(`ensureAccount, signature ${what}`, api.ensureAccount({ mailboxId: M1, email: "alice.martin@example.com", name: "Alice", signature: bad }), "CONFIG");
+  }
+  await api.ensureAccount({ mailboxId: M1, email: "alice.martin@example.com", name: "Alice", signature: "" });
+  await check("ensureAccount avec une signature vide : retirée", ((await sigOf())[0] ?? "") === "", await sigOf());
   await check("(changés de nouveau)", await breakSettings());
   const routeAnswer = await api.checkSendRoute();
   [settled, settings] = await mailSettings(r1.accountKey, archivesUri);

@@ -63,6 +63,20 @@ const existing = (over = {}) => ({
 
 const fields = (r) => r.errors.map((e) => e.field);
 
+test("formulaire : signature sur plusieurs lignes, fins de ligne unifiées, fin rognée, limites", () => {
+  const sig = (signature) => validateForm(values({ signature }));
+  eq(sig("Alice Martin\r\nService courrier\r+33 1 23 45 67 89  \n\n").request.mailbox.signature, "Alice Martin\nService courrier\n+33 1 23 45 67 89");
+  eq(sig("").request.mailbox.signature, "");
+  eq(sig(undefined).request.mailbox.signature, "", "champ absent : vide");
+  eq(sig("  retrait gardé\n\tici").request.mailbox.signature, "  retrait gardé\n\tici");
+  eq(sig("x".repeat(2000)).ok, true);
+  eq(fields(sig("x".repeat(2001))), ["signature"]);
+  eq(fields(sig("a" + String.fromCharCode(0) + "b")), ["signature"], "caractère de contrôle");
+  eq(fields(sig("a" + String.fromCharCode(0x1b) + "[31m")), ["signature"]);
+  eq(fields(sig("a" + String.fromCharCode(0xd800))), ["signature"], "demi-caractère");
+  eq(formValues({ ...existing(), signature: "A\nB" }).signature, "A\nB");
+});
+
 test("formulaire : nouvelle boîte valable, requête et autorisation d'hôte", () => {
   const r = validateForm(values({ email: "  alice@example.com ", server: " https://Mail.Example.com/Microsoft-Server-ActiveSync " }));
   eq(r.ok, true);
@@ -82,6 +96,7 @@ test("formulaire : nouvelle boîte valable, requête et autorisation d'hôte", (
       taskFilter: "0",
       sync: { mail: true, calendar: false, contacts: false, tasks: false },
       tlsPins: [],
+      signature: "",
     },
     password: "s3cret pass",
   });
@@ -201,6 +216,7 @@ test("formValues : valeurs par défaut, puis celles d'une boîte", () => {
     syncMinutes: "0",
     period: "6m",
     caFingerprint: "",
+    signature: "",
     sync: { mail: true, calendar: true, contacts: true, tasks: true },
   });
   // existing(): a mailbox saved before calendar and tasks were synchronised, without the two fields.
@@ -213,6 +229,7 @@ test("formValues : valeurs par défaut, puis celles d'une boîte", () => {
     syncMinutes: "15",
     period: "2w",
     caFingerprint: "",
+    signature: "",
     sync: { mail: true, calendar: true, contacts: false, tasks: false },
   });
   eq(formValues(existing({ syncMinutes: 7 })).syncMinutes, "0");
@@ -445,7 +462,7 @@ test("events and tasks that cannot be imported: counted apart from messages (whi
 });
 
 test("page : ordre des champs et texte affiché partagés avec options.mjs", () => {
-  eq([...FIELD_ORDER], ["email", "password", "server", "sync", "period", "name", "username", "syncMinutes", "caFingerprint"]);
+  eq([...FIELD_ORDER], ["email", "password", "server", "sync", "period", "name", "username", "syncMinutes", "signature", "caFingerprint"]);
   eq(shown("a\u202eb\nc"), "ab c");
   eq(shown(42), "");
   eq(shown("x".repeat(400)).length, 300);
@@ -501,6 +518,7 @@ test("periodOf: what a saved mailbox shows, the closest choice for a pair no cho
     taskFilter: "0",
     sync: { mail: true, calendar: true, contacts: false, tasks: false },
     tlsPins: [],
+    signature: "",
   });
 });
 

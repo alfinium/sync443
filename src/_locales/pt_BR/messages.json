@@ -282,6 +282,15 @@
   "caFingerprintServerChanged": {
     "message": "O servidor mudou: uma impressão digital vale para um único servidor. Informe-a novamente para o novo servidor ou deixe este campo vazio."
   },
+  "fieldSignature": {
+    "message": "Assinatura (opcional)"
+  },
+  "signatureHint": {
+    "message": "Adicionada ao final das mensagens que você escreve a partir desta caixa de correio. Texto sem formatação."
+  },
+  "signatureInvalid": {
+    "message": "A assinatura é longa demais (no máximo 2.000 caracteres) ou contém um caractere que não pode ser usado."
+  },
   "fieldKinds": {
     "message": "Itens a sincronizar"
   },

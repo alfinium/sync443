@@ -282,6 +282,15 @@
   "caFingerprintServerChanged": {
     "message": "Server se změnil: otisk platí jen pro jeden server. Zadejte jej pro nový server znovu, nebo nechte toto pole prázdné."
   },
+  "fieldSignature": {
+    "message": "Podpis (nepovinné)"
+  },
+  "signatureHint": {
+    "message": "Přidává se na konec zpráv, které píšete z této schránky. Prostý text."
+  },
+  "signatureInvalid": {
+    "message": "Podpis je příliš dlouhý (nejvýše 2 000 znaků) nebo obsahuje znak, který nelze použít."
+  },
   "fieldKinds": {
     "message": "Položky k synchronizaci"
   },

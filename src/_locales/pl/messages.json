@@ -282,6 +282,15 @@
   "caFingerprintServerChanged": {
     "message": "Serwer się zmienił: odcisk palca dotyczy tylko jednego serwera. Wpisz go ponownie dla nowego serwera albo pozostaw to pole puste."
   },
+  "fieldSignature": {
+    "message": "Podpis (opcjonalnie)"
+  },
+  "signatureHint": {
+    "message": "Dodawany na końcu wiadomości pisanych z tej skrzynki. Zwykły tekst."
+  },
+  "signatureInvalid": {
+    "message": "Podpis jest za długi (najwyżej 2000 znaków) lub zawiera znak, którego nie można użyć."
+  },
   "fieldKinds": {
     "message": "Elementy do synchronizacji"
   },

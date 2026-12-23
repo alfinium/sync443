@@ -668,7 +668,16 @@ function checkInput(input) {
     }
     tlsPins = [...new Set(input.tlsPins)];
   }
-  return { email, username, name, server, syncMinutes, filterType, sync, calendarPeriod, taskFilter, tlsPins, tlsPinsTyped: input.tlsPinsTyped === true, confirmMailRemoval: input.confirmMailRemoval === true };
+  // The signature of the messages written from the mailbox: plain text, lines ended by a line feed. Absent: kept.
+  let signature = null;
+  if (input.signature !== undefined && input.signature !== null) {
+    const typed = typeof input.signature === "string" ? input.signature.replace(/\r\n?/g, "\n").replace(/[ \t\n]+$/, "") : null;
+    if (typed === null || typed.length > 2000 || !typed.isWellFormed() || /[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u2028\u2029]/.test(typed)) {
+      throw new FieldError("signature", t("signatureInvalid"));
+    }
+    signature = typed;
+  }
+  return { email, username, name, server, syncMinutes, filterType, sync, calendarPeriod, taskFilter, signature, tlsPins, tlsPinsTyped: input.tlsPinsTyped === true, confirmMailRemoval: input.confirmMailRemoval === true };
 }
 
 /** Errors of the connection check, pointed at the field the user can fix. */
@@ -755,6 +764,8 @@ async function saveMailboxChecked(input, password) {
     // Pins hold for one server only (rule 3).
     tlsPins: v.tlsPins ?? (existing && !originChanged ? existing.tlsPins : testConfig?.pins ?? []),
     sync: v.sync,
+    // An empty signature for a mailbox that never had one set here is no signature set: the identity keeps its own.
+    signature: v.signature === null || (v.signature === "" && typeof existing?.signature !== "string") ? existing?.signature : v.signature,
   });
 
   // Prove the settings with an authenticated command before changing anything.
@@ -777,7 +788,7 @@ async function saveMailboxChecked(input, password) {
   const fullName = displayName ? personName(displayName) : null;
   let account;
   try {
-    account = await api.sync443Account.ensureAccount({ mailboxId: draft.id, email: draft.email, name: draft.name, ...(fullName ? { fullName } : {}) });
+    account = await api.sync443Account.ensureAccount({ mailboxId: draft.id, email: draft.email, name: draft.name, ...(fullName ? { fullName } : {}), ...(typeof draft.signature === "string" ? { signature: draft.signature } : {}) });
   } catch (e) {
     log.warn(`Compte Thunderbird non créé (${label(draft)}) : ${errorCode(e)}.`);
     throw new FieldError(null, t("accountNotPrepared", errorCode(e)));
@@ -911,6 +922,7 @@ async function mailboxView(mb) {
     taskFilter: mb.taskFilter,
     sync: mb.sync,
     tlsPins: [...mb.tlsPins],
+    signature: typeof mb.signature === "string" ? mb.signature : "",
     status: {
       running: Boolean(entry?.inFlight),
       lastSuccessAt: health.lastSuccessAt,

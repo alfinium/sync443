@@ -282,6 +282,15 @@
   "caFingerprintServerChanged": {
     "message": "サーバーが変更されました。フィンガープリントは 1 つのサーバーにのみ有効です。新しいサーバー用に入力し直すか、この欄を空にしてください。"
   },
+  "fieldSignature": {
+    "message": "署名 (任意)"
+  },
+  "signatureHint": {
+    "message": "このメールボックスから作成するメッセージの末尾に追加されます。プレーンテキストです。"
+  },
+  "signatureInvalid": {
+    "message": "署名が長すぎるか (最大 2,000 文字)、使用できない文字が含まれています。"
+  },
   "fieldKinds": {
     "message": "同期する項目"
   },

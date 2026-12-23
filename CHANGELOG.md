@@ -7,6 +7,16 @@ One section per published version, most recent first. The section of a version s
 release notes of its `.xpi` file on the [Releases](https://github.com/alfinium/sync443/releases)
 page.
 
+## Unreleased
+
+### New
+
+- **Signature.** "More settings" has a "Signature" field for each mailbox: plain text on several
+  lines, added at the end of the messages written from that mailbox. Thunderbird's own account
+  settings show no signature field for the kind of account Sync443 creates, so this is where it
+  is set. A mailbox whose field was never filled keeps whatever signature its identity already
+  has.
+
 ## 0.6.0
 
 The server's templates and junk folders take their place in Thunderbird. Verified on Thunderbird

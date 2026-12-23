@@ -115,8 +115,9 @@ Each published file is built by GitHub Actions, reproducibly. It can be verified
   between; future events are always synchronized, and contacts and tasks have no period.
 
 "More settings" holds what has a default value: the account name shown in Thunderbird, the login
-name when it differs from the address, the synchronization frequency, and the fingerprint of a
-private certificate authority.
+name when it differs from the address, the synchronization frequency, the signature added to the
+messages written from the mailbox (plain text), and the fingerprint of a private certificate
+authority.
 
 **Private certificate authority.** A server whose certificate comes from an authority of your
 organization is refused by default: on a network that intercepts HTTPS, the interceptor's authority

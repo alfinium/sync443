@@ -282,6 +282,15 @@
   "caFingerprintServerChanged": {
     "message": "El servidor ha cambiado: una huella solo vale para un servidor. Introdúzcala de nuevo para el nuevo servidor o deje este campo vacío."
   },
+  "fieldSignature": {
+    "message": "Firma (opcional)"
+  },
+  "signatureHint": {
+    "message": "Se añade al final de los mensajes que escribe desde este buzón. Texto sin formato."
+  },
+  "signatureInvalid": {
+    "message": "La firma es demasiado larga (2000 caracteres como máximo) o contiene un carácter que no se puede usar."
+  },
   "fieldKinds": {
     "message": "Elementos que sincronizar"
   },

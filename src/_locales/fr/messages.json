@@ -282,6 +282,15 @@
   "caFingerprintServerChanged": {
     "message": "Le serveur a changé : une empreinte ne vaut que pour un serveur. Saisissez-la de nouveau pour le nouveau serveur, ou videz ce champ."
   },
+  "fieldSignature": {
+    "message": "Signature (facultatif)"
+  },
+  "signatureHint": {
+    "message": "Ajoutée à la fin des messages que vous écrivez depuis cette boîte. Texte brut."
+  },
+  "signatureInvalid": {
+    "message": "La signature est trop longue (2 000 caractères au plus) ou contient un caractère inutilisable."
+  },
   "fieldKinds": {
     "message": "Éléments à synchroniser"
   },

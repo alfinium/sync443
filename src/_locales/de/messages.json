@@ -282,6 +282,15 @@
   "caFingerprintServerChanged": {
     "message": "Der Server wurde geändert: Ein Fingerabdruck gilt nur für einen Server. Geben Sie ihn für den neuen Server erneut ein oder lassen Sie dieses Feld leer."
   },
+  "fieldSignature": {
+    "message": "Signatur (optional)"
+  },
+  "signatureHint": {
+    "message": "Wird am Ende der Nachrichten eingefügt, die Sie von diesem Postfach aus schreiben. Reiner Text."
+  },
+  "signatureInvalid": {
+    "message": "Die Signatur ist zu lang (höchstens 2.000 Zeichen) oder enthält ein nicht verwendbares Zeichen."
+  },
   "fieldKinds": {
     "message": "Zu synchronisierende Elemente"
   },

@@ -282,6 +282,15 @@
   "caFingerprintServerChanged": {
     "message": "Il server è cambiato: un’impronta vale per un solo server. Inserirla di nuovo per il nuovo server oppure lasciare vuoto questo campo."
   },
+  "fieldSignature": {
+    "message": "Firma (facoltativo)"
+  },
+  "signatureHint": {
+    "message": "Aggiunta alla fine dei messaggi che scrivi da questa casella. Testo semplice."
+  },
+  "signatureInvalid": {
+    "message": "La firma è troppo lunga (al massimo 2.000 caratteri) o contiene un carattere non utilizzabile."
+  },
   "fieldKinds": {
     "message": "Elementi da sincronizzare"
   },

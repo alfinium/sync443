@@ -76,7 +76,7 @@ const CONTROL = /[\u0000-\u001f\u007f-\u009f]/;
 const HIDDEN = /[\u00ad\u061c\u180e\u200b-\u200f\u202a-\u202e\u2028\u2029\u2060-\u2069\ufeff]/;
 
 /** The fields in the order of the page: errors are listed (and the first one focused) in that order. */
-export const FIELD_ORDER = Object.freeze(["email", "password", "server", "sync", "period", "name", "username", "syncMinutes", "caFingerprint"]);
+export const FIELD_ORDER = Object.freeze(["email", "password", "server", "sync", "period", "name", "username", "syncMinutes", "signature", "caFingerprint"]);
 
 /** Host permission covering one server (match patterns have no port). */
 export const permissionPattern = (host) => `https://${host}/*`;
@@ -156,6 +156,12 @@ export function validateForm(values, existing = null) {
   const sync = Object.fromEntries(SYNC_KINDS.map((k) => [k, values.sync?.[k] === true]));
   if (!SYNC_KINDS.some((k) => sync[k])) error("sync", t("chooseKind"));
 
+  // The signature: plain text on several lines, as it is typed (line ends made one line feed, the end trimmed).
+  const signature = str(values.signature).replace(/\r\n?/g, "\n").replace(/[ \t\n]+$/, "");
+  if (signature.length > 2000 || !signature.isWellFormed() || /[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u2028\u2029]/.test(signature)) {
+    error("signature", t("signatureInvalid"));
+  }
+
   // The fingerprint of a private authority: 64 hexadecimal digits, however they are grouped; empty for none.
   // (Tested before the letters are made capitals: a ligature would become two letters.)
   const typed = str(values.caFingerprint).replace(/[ \t:]/g, "");
@@ -185,6 +191,7 @@ export function validateForm(values, existing = null) {
         taskFilter: TASK_FILTERS.includes(existing?.taskFilter) ? existing.taskFilter : DEFAULTS.taskFilter,
         sync,
         tlsPins: fingerprint ? [fingerprint] : [],
+        signature,
       },
       password: password || null,
     },
@@ -205,6 +212,7 @@ export function formValues(mailbox = null) {
       syncMinutes: String(DEFAULTS.syncMinutes),
       period: DEFAULTS.period,
       caFingerprint: "",
+      signature: "",
       sync: { ...DEFAULTS.sync },
     };
   }
@@ -218,6 +226,7 @@ export function formValues(mailbox = null) {
     syncMinutes: String(FREQUENCIES.some(([m]) => m === mailbox.syncMinutes) ? mailbox.syncMinutes : DEFAULTS.syncMinutes),
     period: periodOf(mailbox),
     caFingerprint: fingerprintShown(mailbox.tlsPins),
+    signature: str2(mailbox.signature),
     sync,
   };
 }

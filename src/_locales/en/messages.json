@@ -353,6 +353,18 @@
     "message": "The server changed: a fingerprint holds for one server only. Enter it again for the new server, or leave this field empty.",
     "description": "Error: the server of the mailbox changed and the fingerprint was left as it was."
   },
+  "fieldSignature": {
+    "message": "Signature (optional)",
+    "description": "Label of the optional field, under More settings, for the signature of the messages written from the mailbox."
+  },
+  "signatureHint": {
+    "message": "Added at the end of the messages you write from this mailbox. Plain text.",
+    "description": "Hint under the signature field."
+  },
+  "signatureInvalid": {
+    "message": "The signature is too long (2,000 characters at most) or contains a character that cannot be used.",
+    "description": "Error: the signature typed is longer than 2,000 characters or holds a control character."
+  },
   "fieldKinds": {
     "message": "Items to synchronize",
     "description": "Label of the group of check boxes."
