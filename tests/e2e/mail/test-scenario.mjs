@@ -717,15 +717,19 @@ async function phase1() {
       await browser.tabs.remove(tab.id).catch(() => {});
       return typeof body === "string" ? body : null;
     };
-    // (Each save starts a pass: it is left to end, so that the next save cuts no request short.)
+    // (Each save cuts the Ping short and starts a pass. The pass is left to end and the Ping that follows to reach
+    // the server: a save that falls while that Ping opens its connection leaves a connection without a request.)
+    await sleep(3000);
     let savedSig = Date.now();
     await ctx.saveMailbox(input(viewSig, { signature: "Alice Test\r\nE2E signature\n" }), null);
     await idle(A.id, savedSig);
+    await sleep(3000);
     const signed = await bodyOfNew("E2E signature");
     await check("signature saisie dans les réglages : sur deux lignes dans une nouvelle fenêtre de rédaction", typeof signed === "string" && /Alice Test\r?\nE2E signature/.test(signed), signed);
     savedSig = Date.now();
     await ctx.saveMailbox(input(viewSig, { signature: "" }), null);
     await idle(A.id, savedSig);
+    await sleep(3000);
     const unsigned = await bodyOfNew(null);
     await check("signature vidée dans les réglages : absente d'une nouvelle fenêtre de rédaction", typeof unsigned === "string" && !unsigned.includes("E2E signature"), unsigned);
     // Observes what onBeforeSend carries (returns nothing: changes nothing).

@@ -757,7 +757,8 @@ def main():
               "toutes les requêtes authentifiées ont eu lieu en TLS",
               f"{len(authenticated)} requêtes ; versions : {sorted({str(r.get('tls_version')) for r in authenticated})}")
         empty = [r for r in reqs if r.get("method") is None]
-        check(not empty, "serveur principal : aucune connexion ouverte puis abandonnée sans requête", [r.get("error") for r in empty][:5])
+        check(not empty, "serveur principal : aucune connexion ouverte puis abandonnée sans requête", [(r.get("error"), [(n.get("seq"), n.get("cmd"), n.get("user")) for n in reqs[max(0, i - 2):i + 3]])
+                                                  for i, r in enumerate(reqs) if r.get("method") is None][:5])
         for name in ("unpinned", "untrusted"):
             got = servers[name].requests()
             check(got and all(r.get("method") is None and not r.get("user") for r in got),

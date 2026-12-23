@@ -7,7 +7,10 @@ One section per published version, most recent first. The section of a version s
 release notes of its `.xpi` file on the [Releases](https://github.com/alfinium/sync443/releases)
 page.
 
-## Unreleased
+## 0.6.1
+
+A signature for the messages written from a mailbox. Verified on Thunderbird 140.17 ESR and
+Thunderbird 162.
 
 ### New
 
