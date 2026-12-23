@@ -286,10 +286,13 @@
     "message": "Assinatura (opcional)"
   },
   "signatureHint": {
-    "message": "Adicionada ao final das mensagens que você escreve a partir desta caixa de correio. Texto sem formatação."
+    "message": "Adicionada ao final das mensagens que você escreve a partir desta caixa de correio. Texto sem formatação, ou HTML se a caixa abaixo estiver marcada."
+  },
+  "signatureHtmlLabel": {
+    "message": "A assinatura está em HTML"
   },
   "signatureInvalid": {
-    "message": "A assinatura é longa demais (no máximo 2.000 caracteres) ou contém um caractere que não pode ser usado."
+    "message": "A assinatura é longa demais (no máximo 10.000 caracteres) ou contém um caractere que não pode ser usado."
   },
   "fieldKinds": {
     "message": "Itens a sincronizar"

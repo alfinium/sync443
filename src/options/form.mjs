@@ -156,9 +156,9 @@ export function validateForm(values, existing = null) {
   const sync = Object.fromEntries(SYNC_KINDS.map((k) => [k, values.sync?.[k] === true]));
   if (!SYNC_KINDS.some((k) => sync[k])) error("sync", t("chooseKind"));
 
-  // The signature: plain text on several lines, as it is typed (line ends made one line feed, the end trimmed).
+  // The signature: plain text, or HTML code when the box is checked, on several lines, as it is typed (line ends made one line feed, the end trimmed).
   const signature = str(values.signature).replace(/\r\n?/g, "\n").replace(/[ \t\n]+$/, "");
-  if (signature.length > 2000 || !signature.isWellFormed() || /[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u2028\u2029]/.test(signature)) {
+  if (signature.length > 10000 || !signature.isWellFormed() || /[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u2028\u2029]/.test(signature)) {
     error("signature", t("signatureInvalid"));
   }
 
@@ -192,6 +192,7 @@ export function validateForm(values, existing = null) {
         sync,
         tlsPins: fingerprint ? [fingerprint] : [],
         signature,
+        signatureHtml: values.signatureHtml === true,
       },
       password: password || null,
     },
@@ -213,6 +214,7 @@ export function formValues(mailbox = null) {
       period: DEFAULTS.period,
       caFingerprint: "",
       signature: "",
+      signatureHtml: false,
       sync: { ...DEFAULTS.sync },
     };
   }
@@ -227,6 +229,7 @@ export function formValues(mailbox = null) {
     period: periodOf(mailbox),
     caFingerprint: fingerprintShown(mailbox.tlsPins),
     signature: str2(mailbox.signature),
+    signatureHtml: mailbox.signatureHtml === true,
     sync,
   };
 }

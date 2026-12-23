@@ -97,8 +97,12 @@
 
         <div class="field">
           <label for="signature" data-i18n="fieldSignature"></label>
-          <textarea id="signature" name="signature" rows="4" maxlength="2000" autocomplete="off" aria-describedby="signature-hint signature-error"></textarea>
+          <textarea id="signature" name="signature" rows="4" maxlength="10000" spellcheck="true" autocomplete="off" aria-describedby="signature-hint signature-error"></textarea>
           <p id="signature-hint" class="hint" data-i18n="signatureHint"></p>
+          <div class="check">
+            <input id="signatureHtml" name="signatureHtml" type="checkbox">
+            <label for="signatureHtml" data-i18n="signatureHtmlLabel"></label>
+          </div>
           <p id="signature-error" class="field-error" hidden></p>
         </div>
 

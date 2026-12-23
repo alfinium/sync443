@@ -7,7 +7,7 @@
         "name": "ensureAccount",
         "type": "function",
         "async": true,
-        "description": "ensureAccount({mailboxId, email, name, fullName, signature}) resolves to {accountKey, identityId, created}. If an account of the extension is marked for mailboxId, it is updated: name (shown name of the account), address, full name only if the identity has none, the archive and junk settings, and every identity of the account sent back to the neutral outgoing server; created is false. Otherwise a local account is created with its default folders (Inbox, Drafts, Templates, Sent, Archives, Trash, each with its special flag), an identity and, if needed, the neutral outgoing server; created is true. Archive and junk settings, so that Thunderbird's own moves stay in synchronised folders: for every identity archive_granularity 0, archive_keep_folder_structure false, archive_folder = /Archives; on the incoming server moveOnSpam false. An existing server of the same name without the extension's marks is never adopted (CONFLICT). mailboxId: 12 lower-case hexadecimal digits; email: an address of at most 254 characters; name, fullName: 1-256 printable characters. signature (optional): the plain-text signature of the default identity, at most 2000 characters, lines ended by a line feed, an empty string for none; absent, the identity keeps its own. Thunderbird's account settings show no signature field for a local account: this is the only place it is set.",
+        "description": "ensureAccount({mailboxId, email, name, fullName, signature, signatureHtml}) resolves to {accountKey, identityId, created}. If an account of the extension is marked for mailboxId, it is updated: name (shown name of the account), address, full name only if the identity has none, the archive and junk settings, and every identity of the account sent back to the neutral outgoing server; created is false. Otherwise a local account is created with its default folders (Inbox, Drafts, Templates, Sent, Archives, Trash, each with its special flag), an identity and, if needed, the neutral outgoing server; created is true. Archive and junk settings, so that Thunderbird's own moves stay in synchronised folders: for every identity archive_granularity 0, archive_keep_folder_structure false, archive_folder = /Archives; on the incoming server moveOnSpam false. An existing server of the same name without the extension's marks is never adopted (CONFLICT). mailboxId: 12 lower-case hexadecimal digits; email: an address of at most 254 characters; name, fullName: 1-256 printable characters. signature (optional): the signature of the default identity, at most 10000 characters, lines ended by a line feed, an empty string for none; absent, the identity keeps its own. signatureHtml (optional, read only with signature): true when the signature is HTML code, otherwise it is plain text. Thunderbird's account settings show no signature field for a local account: this is the only place it is set.",
         "parameters": [
           {
             "name": "options",
@@ -28,6 +28,10 @@
               },
               "signature": {
                 "type": "string",
+                "optional": true
+              },
+              "signatureHtml": {
+                "type": "boolean",
                 "optional": true
               }
             }

@@ -6,7 +6,7 @@ Sync443 is a Thunderbird extension that provides native support for the **Exchan
 (EAS) protocol. Each ActiveSync mailbox becomes a regular Thunderbird account, with no gateway
 and no IMAP or SMTP configuration: all traffic goes over a single HTTPS connection to the server.
 
-**Current version: 0.6.1.** It supports mail (folders, messages and sending), calendars, tasks,
+**Current version: 0.6.2.** It supports mail (folders, messages and sending), calendars, tasks,
 meeting invitations and contacts, with an interface in ten languages
 ([roadmap](docs/ARCHITECTURE.md)).
 
@@ -116,7 +116,7 @@ Each published file is built by GitHub Actions, reproducibly. It can be verified
 
 "More settings" holds what has a default value: the account name shown in Thunderbird, the login
 name when it differs from the address, the synchronization frequency, the signature added to the
-messages written from the mailbox (plain text), and the fingerprint of a private certificate
+messages written from the mailbox (plain text or HTML code), and the fingerprint of a private certificate
 authority.
 
 **Private certificate authority.** A server whose certificate comes from an authority of your

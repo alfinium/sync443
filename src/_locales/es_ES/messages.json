@@ -286,10 +286,13 @@
     "message": "Firma (opcional)"
   },
   "signatureHint": {
-    "message": "Se añade al final de los mensajes que escribe desde este buzón. Texto sin formato."
+    "message": "Se añade al final de los mensajes que escribe desde este buzón. Texto sin formato, o HTML si la casilla de abajo está marcada."
+  },
+  "signatureHtmlLabel": {
+    "message": "La firma está en HTML"
   },
   "signatureInvalid": {
-    "message": "La firma es demasiado larga (2000 caracteres como máximo) o contiene un carácter que no se puede usar."
+    "message": "La firma es demasiado larga (10000 caracteres como máximo) o contiene un carácter que no se puede usar."
   },
   "fieldKinds": {
     "message": "Elementos que sincronizar"

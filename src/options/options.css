@@ -259,6 +259,11 @@ select[aria-invalid="true"] {
   gap: 6px 20px;
 }
 
+.check {
+  margin-top: 4px;
+}
+
+.check label,
 .kinds label {
   display: inline;
   font-weight: normal;

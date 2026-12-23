@@ -306,10 +306,26 @@ test("arrière-plan : signature saisie dans les réglages, donnée au compte ; j
   await settle(x);
   eq(asked(from).signature, "Alice Martin\nService courrier");
   // What is no signature is refused, on its field, and nothing changes.
-  for (const bad of ["x".repeat(2001), 12, ["a"], "a" + String.fromCharCode(7) + "b"]) {
+  for (const bad of ["x".repeat(10001), 12, ["a"], "a" + String.fromCharCode(7) + "b"]) {
     await rejects(x.saveMailbox(input({ id: mb.id, signature: bad }), null), (e) => e.field === "signature", JSON.stringify(bad).slice(0, 30));
   }
   eq((await x.store.getMailbox(mb.id)).signature, "Alice Martin\nService courrier");
+  // HTML: the choice is stored with the signature and handed to the account; a save that says nothing keeps both.
+  eq([(await x.store.getMailbox(mb.id)).signatureHtml, asked(from).signatureHtml], [false, false], "texte brut par défaut");
+  from = w.calls.length;
+  await x.saveMailbox(input({ id: mb.id, signature: "<b>Alice</b>", signatureHtml: true }), null);
+  await settle(x);
+  eq([(await x.store.getMailbox(mb.id)).signature, (await x.store.getMailbox(mb.id)).signatureHtml], ["<b>Alice</b>", true]);
+  eq([asked(from).signature, asked(from).signatureHtml], ["<b>Alice</b>", true]);
+  from = w.calls.length;
+  await x.saveMailbox(input({ id: mb.id }), null);
+  await settle(x);
+  eq([asked(from).signature, asked(from).signatureHtml], ["<b>Alice</b>", true]);
+  await rejects(x.saveMailbox(input({ id: mb.id, signatureHtml: "oui" }), null), (e) => e.field === "signature");
+  from = w.calls.length;
+  await x.saveMailbox(input({ id: mb.id, signatureHtml: false }), null);
+  await settle(x);
+  eq([asked(from).signature, asked(from).signatureHtml], ["<b>Alice</b>", false], "case décochée : le même texte, brut");
   // Emptied once it was set: the identity is asked to sign with nothing.
   from = w.calls.length;
   await x.saveMailbox(input({ id: mb.id, signature: "" }), null);
@@ -319,6 +335,7 @@ test("arrière-plan : signature saisie dans les réglages, donnée au compte ; j
   // (The shared world goes on without the field.)
   const back = await x.store.getMailbox(mb.id);
   delete back.signature;
+  delete back.signatureHtml;
   await x.store.putMailbox(back);
 });
 

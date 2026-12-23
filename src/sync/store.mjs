@@ -88,7 +88,7 @@ export function checkMailbox(mb) {
   if (!Number.isInteger(mb.syncMinutes) || mb.syncMinutes < 0 || mb.syncMinutes > 1440) fail("intervalle");
   if (!/^[0-5]$/.test(String(mb.filterType ?? ""))) fail("période"); // mail periods only (core/mail-codec.mjs MAIL_FILTER_TYPES)
   if (mb.accountKey !== null && (typeof mb.accountKey !== "string" || !ACCOUNT_KEY.test(mb.accountKey))) fail("compte");
-  if (mb.signature !== undefined && mb.signature !== null && (typeof mb.signature !== "string" || mb.signature.length > 2000)) fail("signature");
+  if (mb.signature !== undefined && mb.signature !== null && (typeof mb.signature !== "string" || mb.signature.length > 10000)) fail("signature");
   if (!Array.isArray(mb.tlsPins) || mb.tlsPins.length > 4 || mb.tlsPins.some((p) => typeof p !== "string" || !TLS_PIN.test(p))) fail("certificats");
   const sync = mb.sync;
   if (!sync || typeof sync !== "object" || SYNC_KINDS.some((k) => typeof sync[k] !== "boolean")) fail("éléments à synchroniser");
@@ -111,7 +111,8 @@ export function checkMailbox(mb) {
     accountKey: mb.accountKey,
     tlsPins: [...mb.tlsPins],
     // The signature set in the settings page; absent while none was ever set there (the identity keeps its own).
-    ...(typeof mb.signature === "string" ? { signature: mb.signature } : {}),
+    // signatureHtml: that signature is HTML code, not plain text.
+    ...(typeof mb.signature === "string" ? { signature: mb.signature, signatureHtml: mb.signatureHtml === true } : {}),
     sync: Object.fromEntries(SYNC_KINDS.map((k) => [k, sync[k]])),
   };
 }

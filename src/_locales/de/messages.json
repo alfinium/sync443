@@ -286,10 +286,13 @@
     "message": "Signatur (optional)"
   },
   "signatureHint": {
-    "message": "Wird am Ende der Nachrichten eingefügt, die Sie von diesem Postfach aus schreiben. Reiner Text."
+    "message": "Wird am Ende der Nachrichten eingefügt, die Sie von diesem Postfach aus schreiben. Reiner Text oder HTML, wenn das Kästchen unten aktiviert ist."
+  },
+  "signatureHtmlLabel": {
+    "message": "Die Signatur ist HTML"
   },
   "signatureInvalid": {
-    "message": "Die Signatur ist zu lang (höchstens 2.000 Zeichen) oder enthält ein nicht verwendbares Zeichen."
+    "message": "Die Signatur ist zu lang (höchstens 10.000 Zeichen) oder enthält ein nicht verwendbares Zeichen."
   },
   "fieldKinds": {
     "message": "Zu synchronisierende Elemente"

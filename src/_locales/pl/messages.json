@@ -286,10 +286,13 @@
     "message": "Podpis (opcjonalnie)"
   },
   "signatureHint": {
-    "message": "Dodawany na końcu wiadomości pisanych z tej skrzynki. Zwykły tekst."
+    "message": "Dodawany na końcu wiadomości pisanych z tej skrzynki. Zwykły tekst albo HTML, jeśli pole poniżej jest zaznaczone."
+  },
+  "signatureHtmlLabel": {
+    "message": "Podpis jest w HTML"
   },
   "signatureInvalid": {
-    "message": "Podpis jest za długi (najwyżej 2000 znaków) lub zawiera znak, którego nie można użyć."
+    "message": "Podpis jest za długi (najwyżej 10000 znaków) lub zawiera znak, którego nie można użyć."
   },
   "fieldKinds": {
     "message": "Elementy do synchronizacji"

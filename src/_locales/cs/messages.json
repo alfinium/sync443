@@ -286,10 +286,13 @@
     "message": "Podpis (nepovinné)"
   },
   "signatureHint": {
-    "message": "Přidává se na konec zpráv, které píšete z této schránky. Prostý text."
+    "message": "Přidává se na konec zpráv, které píšete z této schránky. Prostý text, nebo HTML, pokud je zaškrtnuto políčko níže."
+  },
+  "signatureHtmlLabel": {
+    "message": "Podpis je v HTML"
   },
   "signatureInvalid": {
-    "message": "Podpis je příliš dlouhý (nejvýše 2 000 znaků) nebo obsahuje znak, který nelze použít."
+    "message": "Podpis je příliš dlouhý (nejvýše 10 000 znaků) nebo obsahuje znak, který nelze použít."
   },
   "fieldKinds": {
     "message": "Položky k synchronizaci"

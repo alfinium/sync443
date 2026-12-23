@@ -594,9 +594,15 @@ async function phase1() {
   await check("ensureAccount avec signature : texte brut dans l'identité, sans fichier", JSON.stringify(await sigOf()) === JSON.stringify(["Alice Martin\nService courrier", false, false]), await sigOf());
   await api.ensureAccount({ mailboxId: M1, email: "alice.martin@example.com", name: "Alice" });
   await check("ensureAccount sans signature : celle de l'identité reste", (await sigOf())[0] === "Alice Martin\nService courrier", await sigOf());
-  for (const [what, bad] of [["trop longue", "x".repeat(2001)], ["caractère de contrôle", "a" + String.fromCharCode(7)], ["retour chariot", "a\rb"]]) {
+  for (const [what, bad] of [["trop longue", "x".repeat(10001)], ["caractère de contrôle", "a" + String.fromCharCode(7)], ["retour chariot", "a\rb"]]) {
     await expectCode(`ensureAccount, signature ${what}`, api.ensureAccount({ mailboxId: M1, email: "alice.martin@example.com", name: "Alice", signature: bad }), "CONFIG");
   }
+  await api.ensureAccount({ mailboxId: M1, email: "alice.martin@example.com", name: "Alice", signature: "<b>Alice</b><br>Service", signatureHtml: true });
+  await check("ensureAccount avec une signature HTML : code HTML dans l'identité, format HTML, sans fichier", JSON.stringify(await sigOf()) === JSON.stringify(["<b>Alice</b><br>Service", true, false]), await sigOf());
+  await api.ensureAccount({ mailboxId: M1, email: "alice.martin@example.com", name: "Alice", signatureHtml: false });
+  await check("ensureAccount avec le format seul, sans signature : rien ne change", JSON.stringify(await sigOf()) === JSON.stringify(["<b>Alice</b><br>Service", true, false]), await sigOf());
+  await api.ensureAccount({ mailboxId: M1, email: "alice.martin@example.com", name: "Alice", signature: "x" });
+  await check("ensureAccount avec une signature sans format : texte brut", JSON.stringify(await sigOf()) === JSON.stringify(["x", false, false]), await sigOf());
   await api.ensureAccount({ mailboxId: M1, email: "alice.martin@example.com", name: "Alice", signature: "" });
   await check("ensureAccount avec une signature vide : retirée", ((await sigOf())[0] ?? "") === "", await sigOf());
   await check("(changés de nouveau)", await breakSettings());

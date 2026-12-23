@@ -370,12 +370,14 @@ function buildForm() {
 function fillForm(values) {
   fingerprintTyped = false;
   for (const field of VALUE_FIELDS) $(field).value = values[field];
+  $("signatureHtml").checked = values.signatureHtml === true;
   for (const k of SYNC_KINDS) $(`kind-${k}`).checked = values.sync[k] === true;
 }
 
 function readForm() {
   const values = {};
   for (const field of VALUE_FIELDS) values[field] = $(field).value;
+  values.signatureHtml = $("signatureHtml").checked;
   values.sync = Object.fromEntries(SYNC_KINDS.map((k) => [k, $(`kind-${k}`).checked]));
   return values;
 }

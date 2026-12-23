@@ -358,12 +358,16 @@
     "description": "Label of the optional field, under More settings, for the signature of the messages written from the mailbox."
   },
   "signatureHint": {
-    "message": "Added at the end of the messages you write from this mailbox. Plain text.",
+    "message": "Added at the end of the messages you write from this mailbox. Plain text, or HTML if the box below is checked.",
     "description": "Hint under the signature field."
   },
+  "signatureHtmlLabel": {
+    "message": "The signature is HTML",
+    "description": "Label of the box under the signature field: checked, the signature is HTML code, not plain text."
+  },
   "signatureInvalid": {
-    "message": "The signature is too long (2,000 characters at most) or contains a character that cannot be used.",
-    "description": "Error: the signature typed is longer than 2,000 characters or holds a control character."
+    "message": "The signature is too long (10,000 characters at most) or contains a character that cannot be used.",
+    "description": "Error: the signature typed is longer than 10,000 characters or holds a control character."
   },
   "fieldKinds": {
     "message": "Items to synchronize",

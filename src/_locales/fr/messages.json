@@ -286,10 +286,13 @@
     "message": "Signature (facultatif)"
   },
   "signatureHint": {
-    "message": "Ajoutée à la fin des messages que vous écrivez depuis cette boîte. Texte brut."
+    "message": "Ajoutée à la fin des messages que vous écrivez depuis cette boîte. Texte brut, ou HTML si la case ci-dessous est cochée."
+  },
+  "signatureHtmlLabel": {
+    "message": "La signature est en HTML"
   },
   "signatureInvalid": {
-    "message": "La signature est trop longue (2 000 caractères au plus) ou contient un caractère inutilisable."
+    "message": "La signature est trop longue (10 000 caractères au plus) ou contient un caractère inutilisable."
   },
   "fieldKinds": {
     "message": "Éléments à synchroniser"

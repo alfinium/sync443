@@ -51,7 +51,7 @@
  *   (moveOnSpam false on our server). Applied at creation, on every update,
  *   and by checkSendRoute.
  *
- *   ensureAccount({mailboxId, email, name, fullName?, signature?}) -> {accountKey, identityId, created}
+ *   ensureAccount({mailboxId, email, name, fullName?, signature?, signatureHtml?}) -> {accountKey, identityId, created}
  *     creates the account (default folders with their special flags,
  *     identity, neutral outgoing server, archive and junk settings), or
  *     updates the account already marked for this mailboxId: name,
@@ -157,7 +157,7 @@ var sync443Account = (() => {
   const NUL = String.fromCharCode(0);
 
   const MAX_NAME = 256;
-  const MAX_SIGNATURE = 2000;
+  const MAX_SIGNATURE = 10000;
   const MAX_USERNAME = 256;
   const MAX_PASSWORD = 1024;
 
@@ -230,12 +230,15 @@ var sync443Account = (() => {
     const name = text(options.name, "nom du compte", MAX_NAME);
     // The schema hands an absent optional property over as null.
     const fullName = options.fullName === undefined || options.fullName === null ? null : text(options.fullName, "nom complet", MAX_NAME);
-    return { mailboxId, email, name, fullName, signature: signatureOf(options.signature) };
+    if (options.signatureHtml !== undefined && options.signatureHtml !== null && typeof options.signatureHtml !== "boolean") {
+      throw fail("CONFIG", "format de signature invalide");
+    }
+    return { mailboxId, email, name, fullName, signature: signatureOf(options.signature), signatureHtml: options.signatureHtml === true };
   }
 
   /**
    * The signature asked for the identity: null when none is given (the
-   * identity keeps its own), otherwise plain text of at most MAX_SIGNATURE
+   * identity keeps its own), otherwise text or HTML code of at most MAX_SIGNATURE
    * characters, "" for none. Lines end with a line feed; no other control
    * character but the tab.
    */
@@ -247,11 +250,11 @@ var sync443Account = (() => {
     return value;
   }
 
-  /** The identity signs with this plain text ("": no signature), never with a file. */
-  function applySignature(identity, signature) {
+  /** The identity signs with this text, plain or HTML ("": no signature), never with a file. */
+  function applySignature(identity, signature, html) {
     if (signature === null) return;
     if (identity.htmlSigText !== signature) identity.htmlSigText = signature;
-    if (identity.htmlSigFormat) identity.htmlSigFormat = false;
+    if (identity.htmlSigFormat !== html) identity.htmlSigFormat = html;
     if (identity.attachSignature) identity.attachSignature = false;
   }
 
@@ -872,7 +875,7 @@ var sync443Account = (() => {
     }
   }
 
-  function createAccount(extensionId, service, { mailboxId, email, name, fullName, signature }) {
+  function createAccount(extensionId, service, { mailboxId, email, name, fullName, signature, signatureHtml }) {
     // A real "Local Folders" first: Thunderbird must never take ours for it.
     keepLocalFolders(extensionId, true);
     const made = { server: null, identity: null, account: null };
@@ -893,7 +896,7 @@ var sync443Account = (() => {
       made.identity = identity;
       identity.email = email;
       identity.fullName = fullName ?? "";
-      applySignature(identity, signature);
+      applySignature(identity, signature, signatureHtml);
       identity.smtpServerKey = neutral.key;
       identity.valid = true;
 
@@ -919,7 +922,7 @@ var sync443Account = (() => {
     }
   }
 
-  function updateAccount(extensionId, service, account, server, { email, name, fullName, signature }) {
+  function updateAccount(extensionId, service, account, server, { email, name, fullName, signature, signatureHtml }) {
     try {
       if (server.prettyName !== name) server.prettyName = name;
       let identity = account.defaultIdentity;
@@ -931,7 +934,7 @@ var sync443Account = (() => {
       }
       if (identity.email !== email) identity.email = email;
       if (!identity.fullName && fullName) identity.fullName = fullName;
-      applySignature(identity, signature);
+      applySignature(identity, signature, signatureHtml);
       applyMailSettings(account, server);
       // Closed sending, for every identity of every account of ours.
       checkSendRoute(extensionId);

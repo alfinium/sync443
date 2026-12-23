@@ -69,12 +69,18 @@ test("formulaire : signature sur plusieurs lignes, fins de ligne unifiées, fin 
   eq(sig("").request.mailbox.signature, "");
   eq(sig(undefined).request.mailbox.signature, "", "champ absent : vide");
   eq(sig("  retrait gardé\n\tici").request.mailbox.signature, "  retrait gardé\n\tici");
-  eq(sig("x".repeat(2000)).ok, true);
-  eq(fields(sig("x".repeat(2001))), ["signature"]);
+  eq(sig("x".repeat(10000)).ok, true);
+  eq(fields(sig("x".repeat(10001))), ["signature"]);
   eq(fields(sig("a" + String.fromCharCode(0) + "b")), ["signature"], "caractère de contrôle");
   eq(fields(sig("a" + String.fromCharCode(0x1b) + "[31m")), ["signature"]);
   eq(fields(sig("a" + String.fromCharCode(0xd800))), ["signature"], "demi-caractère");
   eq(formValues({ ...existing(), signature: "A\nB" }).signature, "A\nB");
+  // HTML code when the box is checked: the text is kept as typed, the choice goes with it.
+  const html = validateForm(values({ signature: "<b>Alice</b><br>\n<a href=\"https://example.com/\">site</a>", signatureHtml: true }));
+  eq([html.ok, html.request.mailbox.signatureHtml, html.request.mailbox.signature], [true, true, "<b>Alice</b><br>\n<a href=\"https://example.com/\">site</a>"]);
+  eq(sig("<b>x</b>").request.mailbox.signatureHtml, false, "case non cochée : texte brut");
+  eq(validateForm(values({ signature: "x", signatureHtml: "true" })).request.mailbox.signatureHtml, false, "seul true coche");
+  eq([formValues({ ...existing(), signature: "<i>A</i>", signatureHtml: true }).signatureHtml, formValues(existing()).signatureHtml], [true, false]);
 });
 
 test("formulaire : nouvelle boîte valable, requête et autorisation d'hôte", () => {
@@ -97,6 +103,7 @@ test("formulaire : nouvelle boîte valable, requête et autorisation d'hôte", (
       sync: { mail: true, calendar: false, contacts: false, tasks: false },
       tlsPins: [],
       signature: "",
+      signatureHtml: false,
     },
     password: "s3cret pass",
   });
@@ -217,6 +224,7 @@ test("formValues : valeurs par défaut, puis celles d'une boîte", () => {
     period: "6m",
     caFingerprint: "",
     signature: "",
+    signatureHtml: false,
     sync: { mail: true, calendar: true, contacts: true, tasks: true },
   });
   // existing(): a mailbox saved before calendar and tasks were synchronised, without the two fields.
@@ -230,6 +238,7 @@ test("formValues : valeurs par défaut, puis celles d'une boîte", () => {
     period: "2w",
     caFingerprint: "",
     signature: "",
+    signatureHtml: false,
     sync: { mail: true, calendar: true, contacts: false, tasks: false },
   });
   eq(formValues(existing({ syncMinutes: 7 })).syncMinutes, "0");
@@ -519,6 +528,7 @@ test("periodOf: what a saved mailbox shows, the closest choice for a pair no cho
     sync: { mail: true, calendar: true, contacts: false, tasks: false },
     tlsPins: [],
     signature: "",
+    signatureHtml: false,
   });
 });
 

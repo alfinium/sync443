@@ -7,6 +7,17 @@ One section per published version, most recent first. The section of a version s
 release notes of its `.xpi` file on the [Releases](https://github.com/alfinium/sync443/releases)
 page.
 
+## 0.6.2
+
+A signature may be HTML. Verified on Thunderbird 140.17 ESR and Thunderbird 162.
+
+### New
+
+- **HTML signature.** A box under the "Signature" field says that the signature is HTML code
+  (bold, links, an image by its web address). Thunderbird inserts it formatted in a message
+  written in HTML, and as its text alone in a plain-text message. Unchecked, the signature is
+  plain text as before. A signature may now hold 10,000 characters.
+
 ## 0.6.1
 
 A signature for the messages written from a mailbox. Verified on Thunderbird 140.17 ESR and
